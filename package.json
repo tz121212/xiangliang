@@ -1,6 +1,8 @@
 {
   "name": "vectorengine-image-studio",
   "version": "1.0.0",
+  "description": "Desktop image studio for GPT and Banana image generation/editing via VectorEngine-compatible APIs.",
+  "author": "tz121212",
   "private": true,
   "type": "module",
   "main": "electron/main.js",
