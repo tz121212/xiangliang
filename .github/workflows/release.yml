@@ -4,7 +4,6 @@ on:
   push:
     tags:
       - 'v*'
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -29,9 +28,22 @@ jobs:
       - name: Build portable exe
         run: npm run dist:win
 
-      - name: Upload release assets
+      - name: Extract version from tag
+        id: version
+        shell: bash
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: VectorEngine Image Studio v${{ steps.version.outputs.version }}
+          body: |
+            VectorEngine Image Studio v${{ steps.version.outputs.version }} has been built automatically.
+
+            Included in this release:
+            - Windows portable `.exe`
+
+            You can download it and run it directly without installing Node.js.
           files: |
             release/*.exe
           generate_release_notes: true

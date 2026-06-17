@@ -29,10 +29,12 @@
   "build": {
     "appId": "com.vectorengine.image.studio",
     "productName": "VectorEngine Image Studio",
+    "icon": "buildResources/icon.ico",
     "directories": {
       "output": "release"
     },
     "files": [
+      "buildResources/**/*",
       "dist/**/*",
       "server/**/*",
       "electron/**/*",
@@ -42,6 +44,7 @@
       "main": "electron/main.js"
     },
     "win": {
+      "icon": "buildResources/icon.ico",
       "target": [
         {
           "target": "portable",

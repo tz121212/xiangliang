@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const projectRoot = path.resolve(__dirname, '..')
+const appIcon = path.join(projectRoot, 'buildResources', 'icon.png')
 
 let mainWindow = null
 let serverInstance = null
@@ -26,6 +27,7 @@ async function createWindow() {
     height: 960,
     minWidth: 1100,
     minHeight: 760,
+    icon: appIcon,
     autoHideMenuBar: true,
     backgroundColor: '#f6f2e8',
     webPreferences: {
